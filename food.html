@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food &amp; Delicacies – Iloilo Tourism</title>
+  <link rel="stylesheet" href="style/style.css"/>
+  <style>
+    /* ── FOOD HERO CARDS ── */
+    .food-hero-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      transition: var(--transition);
+      position: relative;
+    }
+    .food-hero-card:nth-child(even) {
+      grid-template-columns: 1.4fr 1fr;
+      direction: rtl;
+    }
+    .food-hero-card:nth-child(even) > * {
+      direction: ltr;
+    }
+    .food-hero-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 40px rgba(44,26,14,.2);
+    }
+    @media(max-width:700px){
+      .food-hero-card, .food-hero-card:nth-child(even) {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+    }
+
+    .food-hero-img-wrap {
+      min-height: 320px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #c8a87a, #8B5A2B);
+      position: relative;
+    }
+    .food-hero-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform .5s ease;
+    }
+    .food-hero-card:hover .food-hero-img-wrap img {
+      transform: scale(1.06);
+    }
+    .food-number-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      width: 44px; height: 44px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+      z-index: 1;
+    }
+    .food-hero-body {
+      padding: 2.2rem 2rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .food-origin-tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--accent);
+      color: var(--primary);
+      font-size: .78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .8px;
+      padding: .25rem .8rem; border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+    .food-hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--primary);
+      margin-bottom: .8rem;
+      line-height: 1.2;
+    }
+    .food-hero-desc {
+      color: var(--text-muted);
+      font-size: .95rem;
+      line-height: 1.8;
+      margin-bottom: 1.4rem;
+    }
+    .where-to-try-label {
+      font-size: .78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .8px;
+      color: var(--text-muted); margin-bottom: .6rem;
+    }
+    .where-to-try-list {
+      list-style: none;
+      display: flex; flex-wrap: wrap; gap: .5rem;
+    }
+    .where-to-try-list li {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: var(--white);
+      font-size: .82rem; font-weight: 700;
+      padding: .3rem .9rem;
+      border-radius: 20px;
+      display: flex; align-items: center; gap: .35rem;
+    }
+    .where-to-try-list li::before {
+      content: '📍';
+      font-size: .7rem;
+    }
+
+    /* ── SNACK GRID ── */
+    .snack-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .snack-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(44,26,14,.18);
+    }
+    .snack-img-wrap {
+      width: 100%; height: 180px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #c8a87a, #8B5A2B);
+    }
+    .snack-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform .4s ease;
+    }
+    .snack-card:hover .snack-img-wrap img {
+      transform: scale(1.07);
+    }
+    .snack-body { padding: 1.2rem; }
+    .snack-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--primary);
+      margin-bottom: .3rem;
+    }
+    .snack-desc { font-size: .85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: .8rem; }
+    .snack-where { font-size: .78rem; color: var(--primary); font-weight: 700; }
+
+    /* ── FOOD MAP CALLOUT ── */
+    .food-map-strip {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+      color: var(--white);
+    }
+    .food-map-strip h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; margin-bottom: .4rem;
+    }
+    .food-map-strip p { font-size: .95rem; opacity: .8; max-width: 500px; line-height: 1.7; }
+    .food-stat-row { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .food-stat { text-align: center; }
+    .food-stat-number { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--accent-light); font-weight: 700; }
+    .food-stat-label { font-size: .78rem; opacity: .75; text-transform: uppercase; letter-spacing: .5px; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-wrap"><img src="images/coat_of_arms.png" alt="Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+    <span class="nav-brand-text">Iloilo</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="festivals.html">Festivals</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="food.html">Food</a></li>
+    <li><a href="travel-tips.html">Travel Tips</a></li>
+    <li><a href="inquiry.html">Inquiry</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-header">
+  <h1>Food &amp; Delicacies</h1>
+  <p>Taste the soul of Iloilo — iconic dishes born from centuries of culture, passion, and flavor.</p>
+</div>
+
+<!-- HERO FOOD ITEMS -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Iloilo's Iconic Dishes</h2>
+    <p class="section-subtitle">From beloved noodle soups to fresh island seafood — these are the flavors you must try.</p>
+    <div class="divider"></div>
+
+    <div style="display:flex; flex-direction:column; gap:2rem;">
+
+      <!-- 1. La Paz Batchoy -->
+      <div class="food-hero-card">
+        <div class="food-hero-img-wrap">
+          <div class="food-number-badge">1</div>
+          <img src="images/image13.jpg" alt="La Paz Batchoy"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#8B1A1A,#5C1010)'"/>
+        </div>
+        <div class="food-hero-body">
+          <span class="food-origin-tag">🍜 Iloilo City Classic</span>
+          <div class="food-hero-name">La Paz Batchoy</div>
+          <p class="food-hero-desc">
+            Perhaps the most famous dish from Iloilo, La Paz Batchoy is a hearty noodle soup swimming in a rich pork broth, topped with pork offal (liver, kidney, heart), crushed chicharon (pork crackling), and fresh eggs. Born in the La Paz district in the 1930s, this dish has conquered the entire Philippines and remains the city's most beloved comfort food.
+          </p>
+          <div class="where-to-try-label">📌 Where to Try</div>
+          <ul class="where-to-try-list">
+            <li>Ted's Oldtimer La Paz Batchoy</li>
+            <li>Netong's Original Special Batchoy</li>
+            <li>La Paz Public Market</li>
+            <li>Deco's Restaurant</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. Pancit Molo -->
+      <div class="food-hero-card">
+        <div class="food-hero-img-wrap">
+          <div class="food-number-badge">2</div>
+          <img src="images/image15.avif" alt="Pancit Molo"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#c8a87a,#8B5A2B)'"/>
+        </div>
+        <div class="food-hero-body">
+          <span class="food-origin-tag">🥟 Molo District</span>
+          <div class="food-hero-name">Pancit Molo</div>
+          <p class="food-hero-desc">
+            Unlike most pancit (noodle dishes) in the Philippines, Pancit Molo has no noodles — its "noodles" are delicate pork and shrimp dumplings wrapped in thin wonton wrappers and simmered in a clear, savory broth. Originating from the historic Molo district of Iloilo City, this distinctive dumpling soup is a staple of family fiestas and special celebrations throughout Iloilo Province.
+          </p>
+          <div class="where-to-try-label">📌 Where to Try</div>
+          <ul class="where-to-try-list">
+            <li>Breakthrough Restaurant</li>
+            <li>Tatoy's Manokan &amp; Seafoods</li>
+            <li>Molo Plaza Area Eateries</li>
+            <li>Local Iloilo Carinderias</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Gigantes Scallops -->
+      <div class="food-hero-card">
+        <div class="food-hero-img-wrap">
+          <div class="food-number-badge">3</div>
+          <img src="images/image16.jpg" alt="Gigantes Scallops"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#2980b9,#1a5276)'"/>
+        </div>
+        <div class="food-hero-body">
+          <span class="food-origin-tag">🐚 Islas de Gigantes</span>
+          <div class="food-hero-name">Gigantes Scallops</div>
+          <p class="food-hero-desc">
+            The crystal-clear waters around the Islas de Gigantes in Carles produce some of the freshest and largest scallops in the Philippines. These giant scallops are typically grilled with garlic butter or cooked in a creamy sauce, served right at the source by fisherfolk and island restaurants. Their sweet, plump meat is a far cry from anything you'll taste in the city — truly a must-eat experience exclusive to Iloilo.
+          </p>
+          <div class="where-to-try-label">📌 Where to Try</div>
+          <ul class="where-to-try-list">
+            <li>Gigantes Island Seafood Spots</li>
+            <li>Carles Fish Port</li>
+            <li>Isla Gigantes Norte Eateries</li>
+            <li>Seafood Stalls, Carles Port</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4. KBL (Kadyos, Baboy, Langka) -->
+      <div class="food-hero-card">
+        <div class="food-hero-img-wrap">
+          <div class="food-number-badge">4</div>
+          <img src="images/image18.jpg" alt="KBL Kadyos Baboy Langka"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#27ae60,#145a32)'"/>
+        </div>
+        <div class="food-hero-body">
+          <span class="food-origin-tag">🫘 Ilonggo Home Cooking</span>
+          <div class="food-hero-name">KBL (Kadyos, Baboy, Langka)</div>
+          <p class="food-hero-desc">
+            KBL is the quintessential Ilonggo home-cooked dish — a rich, tangy stew made from kadyos (pigeon peas), baboy (pork, typically hock or liempo), and langka (unripe jackfruit), all simmered together with batwan fruit for that distinct sour kick. This humble yet deeply flavorful dish is the taste of Ilonggo home cooking, served at every family lunch, fiesta table, and neighborhood carinderia across the province.
+          </p>
+          <div class="where-to-try-label">📌 Where to Try</div>
+          <ul class="where-to-try-list">
+            <li>Local Carinderias Citywide</li>
+            <li>Iloilo Public Markets</li>
+            <li>Tatoy's Manokan &amp; Seafoods</li>
+            <li>Breakthrough Restaurant</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PASALUBONG / SNACKS -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Pasalubong &amp; Sweet Treats</h2>
+    <p class="section-subtitle">Bring home a taste of Iloilo — these local delicacies make perfect souvenirs.</p>
+    <div class="divider"></div>
+    <div class="grid-3">
+
+      <div class="snack-card">
+        <div class="snack-img-wrap">
+          <img src="images/image17.jpg" alt="Biscocho"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#f39c12,#d68910)'"/>
+        </div>
+        <div class="snack-body">
+          <div class="snack-name">Biscocho</div>
+          <p class="snack-desc">Twice-baked bread slices brushed with butter and dusted with sugar — crispy, buttery, and utterly addictive. The original Iloilo biscocho from La Paz is legendary throughout the Philippines.</p>
+          <div class="snack-where">📍 Biscocho Haus, La Paz Market, Iloilo Pasalubong Centers</div>
+        </div>
+      </div>
+
+      <div class="snack-card">
+        <div class="snack-img-wrap">
+          <img src="images/image19.jpg" alt="Barquillos"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#e67e22,#784212)'"/>
+        </div>
+        <div class="snack-body">
+          <div class="snack-name">Barquillos</div>
+          <p class="snack-desc">Thin, delicate rolled wafer cookies made from flour and sugar — light, crispy, and nostalgic. These hollow cylinders are the classic partner of biscocho in every Iloilo pasalubong box.</p>
+          <div class="snack-where">📍 Biscocho Haus, SM Iloilo, Local Pastry Shops</div>
+        </div>
+      </div>
+
+      <div class="snack-card">
+        <div class="snack-img-wrap">
+          <img src="images/image20.jpg" alt="Piyaya"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#8B5A2B,#5D3A1A)'"/>
+        </div>
+        <div class="snack-body">
+          <div class="snack-name">Piyaya</div>
+          <p class="snack-desc">A thin, round flatbread stuffed with muscovado (native brown sugar) filling and lightly charred on a griddle. Originally from Silay but popular throughout Iloilo, piyaya has a smoky sweetness unique to Western Visayas.</p>
+          <div class="snack-where">📍 Iloilo Pasalubong Centers, Airport Shops, SM Iloilo</div>
+        </div>
+      </div>
+
+      <div class="snack-card">
+        <div class="snack-img-wrap">
+          <img src="images/image21.jpg" alt="Iloilo Dinuguan"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#922b21,#5c1010)'"/>
+        </div>
+        <div class="snack-body">
+          <div class="snack-name">Iloilo-Style Dinuguan</div>
+          <p class="snack-desc">The Ilonggo version of pork blood stew has a distinctly sourer, more complex profile than Manila-style, using native vinegar and spices. Typically paired with puto (steamed rice cakes) and eaten for merienda.</p>
+          <div class="snack-where">📍 Local Carinderias, Public Markets, Tatoy's Restaurant</div>
+        </div>
+      </div>
+
+      <div class="snack-card">
+        <div class="snack-img-wrap">
+          <img src="images/image22.jpg" alt="Kansi"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#d35400,#7d3c98)'"/>
+        </div>
+        <div class="snack-body">
+          <div class="snack-name">Kansi</div>
+          <p class="snack-desc">Iloilo's answer to bulalo — a rich, bone marrow and beef shank soup made sour and aromatic with batwan fruit. The slow-simmered broth is deeply satisfying and uniquely Ilonggo in character.</p>
+          <div class="snack-where">📍 Roberto's Kansi, Breakthrough Restaurant, Smallville Area</div>
+        </div>
+      </div>
+
+      <div class="snack-card">
+        <div class="snack-img-wrap">
+          <img src="images/image23.jpg" alt="Fresh Seafood"
+               onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#1a5276,#2980b9)'"/>
+        </div>
+        <div class="snack-body">
+          <div class="snack-name">Fresh Grilled Seafood</div>
+          <p class="snack-desc">With its vast coastline, Iloilo offers some of the freshest grilled fish, shrimp, crab, and squid in the country. Tatoy's at Villa Beach is legendary for its open-air grilled seafood dining experience.</p>
+          <div class="snack-where">📍 Tatoy's Manokan, Villa Beach, Carles Seafood Stalls</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOD STATS STRIP -->
+<section class="section">
+  <div class="container">
+    <div class="food-map-strip">
+      <div>
+        <h3>A Province That Lives to Eat</h3>
+        <p>Iloilo's food culture is deeply tied to its history, geography, and people. From Spanish-influenced desserts to indigenous batwan-soured stews, every dish tells a story of the Ilonggo spirit.</p>
+        <div class="food-stat-row">
+          <div class="food-stat"><div class="food-stat-number">1930s</div><div class="food-stat-label">Batchoy Origin</div></div>
+          <div class="food-stat"><div class="food-stat-number">2</div><div class="food-stat-label">UNESCO-Noted Dishes</div></div>
+          <div class="food-stat"><div class="food-stat-number">100+</div><div class="food-stat-label">Local Recipes</div></div>
+          <div class="food-stat"><div class="food-stat-number">24/7</div><div class="food-stat-label">Batchoy Available</div></div>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <p style="font-size:5rem;line-height:1;">🍜</p>
+        <a href="inquiry.html" class="btn btn-accent" style="margin-top:1rem;">Plan a Food Tour</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-wrap"><img src="images/coat_of_arms.png" alt="Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+      <div class="footer-brand">Iloilo Tourism</div>
+      <p style="font-size:.88rem;color:rgba(255,255,255,.6);max-width:280px;line-height:1.7;">Discover the Heart of the Philippines.</p>
+    </div>
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Iloilo</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="festivals.html">Festivals</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+    <div><div class="footer-heading">Plan Your Trip</div><ul class="footer-links"><li><a href="food.html">Food &amp; Delicacies</a></li><li><a href="travel-tips.html">Travel Tips</a></li><li><a href="inquiry.html">Inquiry Form</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">&copy; 2024 Iloilo Province Tourism Office. All rights reserved.</div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

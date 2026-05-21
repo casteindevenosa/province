@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tourist Destinations – Iloilo Tourism</title>
+  <link rel="stylesheet" href="style/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-wrap"><img src="images/coat_of_arms.png" alt="Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+    <span class="nav-brand-text">Iloilo</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="festivals.html">Festivals</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="food.html">Food</a></li>
+    <li><a href="travel-tips.html">Travel Tips</a></li>
+    <li><a href="inquiry.html">Inquiry</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-header">
+  <h1>Tourist Destinations</h1>
+  <p>Discover the best of Iloilo Province — islands, heritage, nature, and more.</p>
+</div>
+
+<section class="section">
+  <div class="container">
+    <!-- SEARCH -->
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <input type="text" id="searchInput" placeholder="Search by name, city, or category..."/>
+      </div>
+    </div>
+
+    <!-- FILTER BUTTONS -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-cat="All">All</button>
+      <button class="filter-btn" data-cat="Beach">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17 Q6 12 9 17 Q12 22 15 17 Q18 12 21 17"/><path d="M3 10 Q9 6 15 10 Q18 12 21 10"/></svg>
+        Beach
+      </button>
+      <button class="filter-btn" data-cat="Mountain">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20L9 8l5 8 4-6 3 6"/></svg>
+        Mountain
+      </button>
+      <button class="filter-btn" data-cat="Waterfall">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v10"/><path d="M8 9l4 4 4-4"/><path d="M6 19 Q12 14 18 19"/></svg>
+        Waterfall
+      </button>
+      <button class="filter-btn" data-cat="Historical Site">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M4 11L12 5l8 6"/><path d="M12 3v4"/></svg>
+        Historical Site
+      </button>
+      <button class="filter-btn" data-cat="Island">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18c0-4 3.5-8 8-8s8 4 8 8"/><line x1="12" y1="10" x2="12" y2="5"/></svg>
+        Island
+      </button>
+      <button class="filter-btn" data-cat="Adventure">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 7h7l-6 4.5 2.5 7L12 17l-6.5 3.5 2.5-7L2 9h7z"/></svg>
+        Adventure
+      </button>
+      <button class="filter-btn" data-cat="Food Destination">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12 C5 17 8 19 12 19 C16 19 19 17 19 12"/><line x1="5" y1="12" x2="19" y2="12"/><path d="M9 9c0-2 1-3 1-4M12 9c0-2 1-3 1-4M15 9c0-2 1-3 1-4"/></svg>
+        Food
+      </button>
+    </div>
+
+    <p id="resultsCount" style="color:var(--text-muted);font-size:.88rem;margin-bottom:1rem;"></p>
+
+    <div class="grid-3" id="destinationsGrid"></div>
+
+    <div class="no-results" id="noResults">
+      <div style="width:80px;height:80px;margin:0 auto 1rem;"><img src="images/icons/search.png" alt="No results" style="width:100%;height:100%;object-fit:contain;opacity:.3;"/></div>
+      <h3 style="color:var(--primary);font-family:'Playfair Display',serif;">No destinations found</h3>
+      <p>Try a different search term or category.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATION DETAIL MODAL -->
+<div class="modal-overlay" id="destModalOverlay">
+  <div class="modal">
+    <div class="modal-img-wrap">
+      <img id="modalImg" src="" alt="Destination"/>
+    </div>
+    <div class="modal-header">
+      <div>
+        <h2 id="modalName">Destination</h2>
+        <p id="modalCity">City / Municipality</p>
+      </div>
+      <button class="modal-close" id="modalClose">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <span class="badge" id="modalCategory"></span>
+      <p style="color:var(--text-muted);margin:.8rem 0 1.2rem;line-height:1.7;" id="modalDesc"></p>
+      <div class="modal-info-grid">
+        <div class="modal-info-item"><label>Location</label><span id="modalLocation"></span></div>
+        <div class="modal-info-item"><label>Entrance Fee</label><span id="modalFee"></span></div>
+        <div class="modal-info-item"><label>Opening Hours</label><span id="modalHours"></span></div>
+        <div class="modal-info-item"><label>Best Time to Visit</label><span id="modalBestTime"></span></div>
+      </div>
+      <div class="modal-section-title">Activities</div>
+      <p style="font-size:.9rem;color:var(--text-muted);" id="modalActivities"></p>
+      <div class="modal-section-title">Travel Tips</div>
+      <p style="font-size:.9rem;color:var(--text-muted);" id="modalTips"></p>
+      <div style="margin-top:1.5rem;display:flex;gap:.8rem;flex-wrap:wrap;">
+        <a href="inquiry.html" class="btn btn-primary">Book a Visit</a>
+        <button class="btn btn-outline" id="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-wrap"><img src="images/coat_of_arms.png" alt="Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+      <div class="footer-brand">Iloilo Tourism</div>
+      <p style="font-size:.88rem;color:rgba(255,255,255,.6);max-width:280px;line-height:1.7;">Discover the Heart of the Philippines.</p>
+    </div>
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Iloilo</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="festivals.html">Festivals</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+    <div><div class="footer-heading">Plan Your Trip</div><ul class="footer-links"><li><a href="food.html">Food &amp; Delicacies</a></li><li><a href="travel-tips.html">Travel Tips</a></li><li><a href="inquiry.html">Inquiry Form</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">&copy; 2024 Iloilo Province Tourism Office. All rights reserved.</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  var currentFilter = 'All';
+  var currentSearch = '';
+
+  function renderCards() {
+    var grid = document.getElementById('destinationsGrid');
+    var noResults = document.getElementById('noResults');
+    var countEl = document.getElementById('resultsCount');
+    grid.innerHTML = '';
+
+    var filtered = destinations.filter(function(d) {
+      var matchCat = currentFilter === 'All' || d.category === currentFilter;
+      var q = currentSearch.toLowerCase();
+      var matchQ = !q || d.name.toLowerCase().includes(q) || d.city.toLowerCase().includes(q) || d.category.toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+
+    countEl.textContent = 'Showing ' + filtered.length + ' of ' + destinations.length + ' destinations';
+    if (filtered.length === 0) { noResults.classList.add('visible'); return; }
+    noResults.classList.remove('visible');
+
+    filtered.forEach(function(dest) {
+      var card = document.createElement('div');
+      card.className = 'card';
+
+      var imgWrap = document.createElement('div');
+      imgWrap.className = 'card-img-wrap';
+      imgWrap.appendChild(makeImg(dest.image, dest.name));
+      card.appendChild(imgWrap);
+
+      var body = document.createElement('div');
+      body.className = 'card-body';
+      body.innerHTML =
+        '<span class="badge">' + dest.category + '</span>' +
+        '<div class="card-title">' + dest.name + '</div>' +
+        '<div class="card-meta">&#128205; ' + dest.city + ', Iloilo</div>' +
+        '<p class="card-text">' + dest.description.substring(0, 90) + '...</p>' +
+        '<p style="font-size:.8rem;color:var(--text-muted);margin-bottom:.8rem;">Entrance: ' + dest.entranceFee + '</p>' +
+        '<button class="btn btn-primary" style="width:100%;" data-id="' + dest.id + '">View Details</button>';
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+
+    grid.querySelectorAll('[data-id]').forEach(function(btn) {
+      btn.addEventListener('click', function() { openDestModal(parseInt(this.getAttribute('data-id'))); });
+    });
+  }
+
+  function openDestModal(id) {
+    var dest = destinations.find(function(d) { return d.id === id; });
+    if (!dest) return;
+    var modalImg = document.getElementById('modalImg');
+    modalImg.src = dest.image;
+    modalImg.alt = dest.name;
+    modalImg.onerror = function() { this.parentNode.style.background = 'linear-gradient(135deg,#c8a87a,#8B5A2B)'; this.style.display = 'none'; };
+    document.getElementById('modalName').textContent = dest.name;
+    document.getElementById('modalCity').textContent = dest.city + ', Iloilo Province';
+    document.getElementById('modalCategory').textContent = dest.category;
+    document.getElementById('modalDesc').textContent = dest.description;
+    document.getElementById('modalLocation').textContent = dest.city + ', Iloilo Province';
+    document.getElementById('modalFee').textContent = dest.entranceFee;
+    document.getElementById('modalHours').textContent = dest.hours;
+    document.getElementById('modalBestTime').textContent = dest.bestTime;
+    document.getElementById('modalActivities').textContent = dest.activities;
+    document.getElementById('modalTips').textContent = dest.tips;
+    openModal(document.getElementById('destModalOverlay'));
+  }
+
+  document.getElementById('searchInput').addEventListener('input', function() { currentSearch = this.value; renderCards(); });
+  document.getElementById('filterBar').addEventListener('click', function(e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentFilter = btn.getAttribute('data-cat');
+    renderCards();
+  });
+  document.getElementById('modalClose').addEventListener('click', function() { closeModal(document.getElementById('destModalOverlay')); });
+  document.getElementById('modalCloseBtn').addEventListener('click', function() { closeModal(document.getElementById('destModalOverlay')); });
+  document.getElementById('destModalOverlay').addEventListener('click', function(e) { if (e.target === this) closeModal(this); });
+
+  renderCards();
+</script>
+</body>
+</html>

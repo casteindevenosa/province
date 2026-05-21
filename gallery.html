@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery – Iloilo Tourism</title>
+  <link rel="stylesheet" href="style/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-wrap"><img src="images/coat_of_arms.png" alt="Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+    <span class="nav-brand-text">Iloilo</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="festivals.html">Festivals</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="food.html">Food</a></li>
+    <li><a href="travel-tips.html">Travel Tips</a></li>
+    <li><a href="inquiry.html">Inquiry</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-header">
+  <h1>Photo Gallery</h1>
+  <p>A visual journey through the beauty of Iloilo Province.</p>
+</div>
+
+<section class="section">
+  <div class="container">
+    <!-- FILTER -->
+    <div class="filter-bar" id="galleryFilterBar">
+      <button class="filter-btn active" data-gcat="All">All</button>
+      <button class="filter-btn" data-gcat="Islands"><img src="" alt=""/>Islands</button>
+      <button class="filter-btn" data-gcat="Heritage"><img src="images/icons/heritage.png" alt=""/>Heritage</button>
+      <button class="filter-btn" data-gcat="Nature"><img src="images/icons/mountain.png" alt=""/>Nature</button>
+      <button class="filter-btn" data-gcat="Festivals"><img src="images/icons/festival.png" alt=""/>Festivals</button>
+      <button class="filter-btn" data-gcat="Food"><img src="images/icons/food.png" alt=""/>Food</button>
+      <button class="filter-btn" data-gcat="People"><img src="images/icons/hospitality.png" alt=""/>People &amp; Life</button>
+    </div>
+
+    <p id="galleryCount" style="font-size:.88rem;color:var(--text-muted);margin-bottom:1rem;"></p>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <button class="lightbox-close" id="lightboxClose">&#10005;</button>
+  <img id="lightboxImg" src="" alt=""/>
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+  <div class="lightbox-controls">
+    <button class="lightbox-btn" id="lightboxPrev">&#8592; Prev</button>
+    <button class="lightbox-btn" id="lightboxNext">Next &#8594;</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-wrap"><img src="images/coat_of_arms.png" alt="Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+      <div class="footer-brand">Iloilo Tourism</div>
+      <p style="font-size:.88rem;color:rgba(255,255,255,.6);max-width:280px;line-height:1.7;">Discover the Heart of the Philippines.</p>
+    </div>
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Iloilo</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="festivals.html">Festivals</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+    <div><div class="footer-heading">Plan Your Trip</div><ul class="footer-links"><li><a href="food.html">Food &amp; Delicacies</a></li><li><a href="travel-tips.html">Travel Tips</a></li><li><a href="inquiry.html">Inquiry Form</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">&copy; 2024 Iloilo Province Tourism Office. All rights reserved.</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // 30 gallery items — replace src values with your actual image paths
+  var galleryItems = [
+    { src:'images/image5.jpg',      caption:'Islas de Gigantes',              cat:'Islands'  },
+    { src:'images/image8.jpg',         caption:'Sicogon Island Beach',           cat:'Islands'  },
+    { src:'images/image10.avif',      caption:'Concepcion Islands',             cat:'Islands'  },
+    { src:'images/image24.jpg',          caption:'Tangke Lagoon, Gigantes',        cat:'Islands'  },
+    { src:'images/image25.jpg',           caption:'Island Hopping Boats',           cat:'Islands'  },
+    { src:'images/image26.jpg',   caption:'Sunset in Carles',               cat:'Islands'  },
+    { src:'images/image3.jpg',          caption:'Miagao Church (UNESCO)',         cat:'Heritage' },
+    { src:'images/image27.avif',            caption:'Molo Church',                    cat:'Heritage' },
+    { src:'images/image28.jpg',            caption:'Jaro Cathedral',                 cat:'Heritage' },
+    { src:'images/image4.jpeg',            caption:'Jaro Cathedral',                 cat:'Heritage' },
+    { src:'images/image1.jpg',      caption:'Calle Real Heritage Houses',     cat:'Heritage' },
+    { src:'images/image29.jpg',     caption:'San Joaquin Church',             cat:'Heritage' },
+    { src:'images/image30.jpg',       caption:'Iloilo River Esplanade',         cat:'Heritage' },
+    { src:'images/image31.jpg',      caption:'Garin Farm Resort',              cat:'Nature'   },
+    { src:'images/image32.jpg',         caption:'Bulabog Putian Mtn Park',        cat:'Nature'   },
+    { src:'images/image12.jpg',       caption:'Nadsadjan Falls, Igbaras',       cat:'Nature'   },
+    { src:'images/image33.webp',       caption:'Iloilo Rural Landscape',         cat:'Nature'   },
+    { src:'images/image34.jpg',           caption:'Tropical Flora of Iloilo',       cat:'Nature'   },
+    { src:'images/image35.jpg',caption:'Floating Cottages, Carles',     cat:'Nature'   },
+    { src:'images/image6.jpg',      caption:'Dinagyang Festival Dancing',     cat:'Festivals'},
+    { src:'images/image36.jpg',      caption:'Dinagyang Tribal Costumes',      cat:'Festivals'},
+    { src:'images/image7.jpg',      caption:'Paraw Regatta Race',             cat:'Festivals'},
+    { src:'images/image37.jpg',          caption:'Iloilo Fiesta Celebration',      cat:'Festivals'},
+    { src:'images/image13.jpg',         caption:'La Paz Batchoy Bowl',            cat:'Food'     },
+    { src:'images/image15.avif',       caption:'Pancit Molo Soup',               cat:'Food'     },
+    { src:'images/image16.jpg',        caption:'Gigantes Fresh Scallops',        cat:'Food'     },
+    { src:'images/image17.jpg',        caption:'Iloilo Biscocho Pastry',         cat:'Food'     },
+    { src:'images/image38.jpg',  caption:'Seafood Market, Carles',         cat:'Food'     },
+    { src:'images/image39.jpg',     caption:'Warm Ilonggo Hospitality',       cat:'People'   },
+    { src:'images/image40.jpg',         caption:'Piña Weaving Craftswomen',       cat:'People'   }
+  ];
+
+  var activeCat = 'All';
+  var visibleItems = [];
+  var currentIdx = 0;
+
+  function renderGallery() {
+    var grid = document.getElementById('galleryGrid');
+    var countEl = document.getElementById('galleryCount');
+    grid.innerHTML = '';
+
+    var filtered = galleryItems.filter(function(item) {
+      return activeCat === 'All' || item.cat === activeCat;
+    });
+    visibleItems = filtered;
+    countEl.textContent = 'Showing ' + filtered.length + ' photos';
+
+    filtered.forEach(function(item, idx) {
+      var div = document.createElement('div');
+      div.className = 'gallery-item';
+
+      var img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.caption;
+      img.loading = 'lazy';
+      img.onerror = function() {
+        // Show a text placeholder when image is missing
+        this.parentNode.innerHTML =
+          '<div class="gallery-placeholder">' +
+            '<img src="images/icons/camera.png" alt=""/>' +
+            item.caption +
+          '</div>' +
+          '<div class="gallery-overlay"></div>';
+      };
+      div.appendChild(img);
+
+      var overlay = document.createElement('div');
+      overlay.className = 'gallery-overlay';
+      overlay.innerHTML = '<img src="images/icons/zoom.png" alt="View" style="width:32px;height:32px;object-fit:contain;filter:brightness(0) invert(1);opacity:.9;"/>';
+      div.appendChild(overlay);
+
+      div.addEventListener('click', function() { openLightbox(idx); });
+      grid.appendChild(div);
+    });
+  }
+
+  function openLightbox(idx) {
+    currentIdx = idx;
+    var item = visibleItems[idx];
+    var overlay = document.getElementById('lightboxOverlay');
+    var img = document.getElementById('lightboxImg');
+    var cap = document.getElementById('lightboxCaption');
+    img.src = item.src;
+    img.alt = item.caption;
+    if (cap) cap.textContent = item.caption + ' — ' + item.cat;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function navLightbox(dir) {
+    currentIdx = (currentIdx + dir + visibleItems.length) % visibleItems.length;
+    var item = visibleItems[currentIdx];
+    var img = document.getElementById('lightboxImg');
+    var cap = document.getElementById('lightboxCaption');
+    img.src = item.src;
+    img.alt = item.caption;
+    if (cap) cap.textContent = item.caption + ' — ' + item.cat;
+  }
+
+  document.getElementById('galleryFilterBar').addEventListener('click', function(e) {
+    var btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    activeCat = btn.getAttribute('data-gcat');
+    renderGallery();
+  });
+
+  document.getElementById('lightboxClose').addEventListener('click', function() {
+    document.getElementById('lightboxOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  });
+  document.getElementById('lightboxPrev').addEventListener('click', function() { navLightbox(-1); });
+  document.getElementById('lightboxNext').addEventListener('click', function() { navLightbox(1); });
+  document.getElementById('lightboxOverlay').addEventListener('click', function(e) {
+    if (e.target === this) { this.classList.remove('open'); document.body.style.overflow = ''; }
+  });
+  document.addEventListener('keydown', function(e) {
+    var ov = document.getElementById('lightboxOverlay');
+    if (!ov.classList.contains('open')) return;
+    if (e.key === 'ArrowRight') navLightbox(1);
+    if (e.key === 'ArrowLeft')  navLightbox(-1);
+    if (e.key === 'Escape')     { ov.classList.remove('open'); document.body.style.overflow = ''; }
+  });
+
+  renderGallery();
+</script>
+</body>
+</html>

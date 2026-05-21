@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iloilo Tourism – Heart of the Philippines</title>
+  <link rel="stylesheet" href="style/style.css"/>
+  
+  <style>
+    /* ── HERO ── */
+    .hero {
+      margin-top:64px; min-height:calc(100vh - 64px);
+      position:relative; display:flex; align-items:center;
+      justify-content:center; text-align:center; padding:4rem 2rem; overflow:hidden;
+      background:linear-gradient(160deg,#5C1010 0%,#8B1A1A 40%,#A0522D 80%,#C8860A 100%);
+    }
+    .hero-bg { position:absolute; inset:0; z-index:0; }
+    .hero-bg img { width:100%; height:100%; object-fit:cover; display:block; opacity:.35; }
+    .hero-content { position:relative; z-index:1; }
+    .hero-logo { width:90px; height:90px; margin:0 auto 1.2rem; border-radius:50%; overflow:hidden; border:3px solid var(--accent); background:rgba(255,255,255,.1); }
+    .hero-logo img { width:100%; height:100%; object-fit:cover; }
+    .hero-badge { display:inline-block; background:rgba(212,160,23,.2); border:1px solid var(--accent); color:var(--accent-light); font-size:.78rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:.35rem 1rem; border-radius:20px; margin-bottom:1.2rem; }
+    .hero-title { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,7vw,5rem); color:var(--white); line-height:1.1; margin-bottom:.5rem; }
+    .hero-title span { color:var(--accent-light); }
+    .hero-slogan { font-size:clamp(1rem,2.5vw,1.25rem); color:rgba(255,255,255,.8); font-style:italic; font-family:'Playfair Display',serif; margin-bottom:1.5rem; }
+    .hero-desc { max-width:640px; margin:0 auto 2.5rem; color:rgba(255,255,255,.7); font-size:1rem; line-height:1.8; }
+    .hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+    /* ── HIGHLIGHTS ── */
+    .highlights { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.5rem; padding:3rem 2rem; max-width:1100px; margin:0 auto; }
+    .highlight-card { text-align:center; padding:2rem 1rem; border-radius:var(--radius); background:var(--white); box-shadow:var(--shadow); transition:var(--transition); }
+    .highlight-card:hover { transform:translateY(-5px); }
+    .highlight-card h3 { font-family:'Playfair Display',serif; font-size:1.05rem; color:var(--primary); margin-bottom:.4rem; }
+    .highlight-card p { font-size:.85rem; color:var(--text-muted); }
+
+    /* ── STATS ── */
+    .stats-bar { background:var(--primary); padding:2.5rem 2rem; }
+    .stats-inner { max-width:900px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; text-align:center; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:2.2rem; color:var(--accent-light); font-weight:700; }
+    .stat-label { font-size:.82rem; color:rgba(255,255,255,.7); text-transform:uppercase; letter-spacing:.5px; }
+
+    /* ── PREVIEW CARDS ── */
+    .preview-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.2rem; }
+    .preview-card { position:relative; border-radius:var(--radius); overflow:hidden; height:220px; cursor:pointer; background:linear-gradient(135deg,#c8a87a,#8B5A2B); }
+    .preview-card img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease; }
+    .preview-card:hover img { transform:scale(1.06); }
+    .preview-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(44,10,5,.85) 0%,transparent 55%); display:flex; flex-direction:column; justify-content:flex-end; padding:1.2rem; }
+    .preview-overlay h3 { font-family:'Playfair Display',serif; color:var(--white); font-size:1.1rem; }
+    .preview-overlay p { color:rgba(255,255,255,.72); font-size:.8rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-wrap">
+      <img src="images/coat_of_arms.png" alt="Iloilo Tourism Logo" onerror="this.style.display='none';this.parentNode.style.background='var(--accent)'"/>
+    </div>
+    <span class="nav-brand-text">Iloilo</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="festivals.html">Festivals</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="food.html">Food</a></li>
+    <li><a href="travel-tips.html">Travel Tips</a></li>
+    <li><a href="inquiry.html">Inquiry</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><img src="images/image8.jpg" alt="Iloilo Province"/></div>
+  <div class="hero-content">
+    <div class="hero-logo">
+      <img src="images/coat_of_arms.png" alt="Iloilo Logo" onerror="this.parentNode.style.background='var(--accent)'"/>
+    </div>
+    <div class="hero-badge">Western Visayas, Philippines</div>
+    <h1 class="hero-title">Welcome to<br/><span>Iloilo</span></h1>
+    <p class="hero-slogan">"Where Heritage, Islands, Food, and Festivals Come Alive."</p>
+    <p class="hero-desc">Discover beautiful islands, historical churches, delicious cuisine, colorful festivals, and warm Ilonggo hospitality. Experience the rich culture of the Heart of the Philippines.</p>
+    <div class="hero-btns">
+      <a href="destinations.html" class="btn btn-accent">Explore Destinations</a>
+      <a href="about.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5);">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY VISIT -->
+<section class="section">
+  <div class="container text-center">
+    <h2 class="section-title">Why Visit Iloilo?</h2>
+    <div class="divider" style="margin:.75rem auto 2rem;"></div>
+    <div class="highlights">
+      <div class="highlight-card">
+        <div class="feature-icon-wrap">
+          <!-- Island icon -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="44">
+            <path d="M8 36c0-8 7-16 16-16s16 8 16 16" stroke="#1A6BC8" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="24" cy="36" rx="16" ry="4" fill="#1A6BC8" opacity=".15"/>
+            <path d="M24 20V10" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M24 10 C20 8 16 10 14 14 C18 13 22 14 24 10Z" fill="#2D6A4F"/>
+            <path d="M24 10 C28 8 32 10 34 14 C30 13 26 14 24 10Z" fill="#52A87A"/>
+            <circle cx="36" cy="14" r="5" fill="#F0C040" opacity=".9"/>
+          </svg>
+        </div>
+        <h3>Island Paradise</h3>
+        <p>Pristine beaches and stunning island groups await.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="feature-icon-wrap">
+          <!-- Heritage/Church icon -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="44">
+            <rect x="10" y="22" width="28" height="18" rx="1" fill="#8B1A1A" opacity=".15" stroke="#8B1A1A" stroke-width="2"/>
+            <path d="M10 22L24 12L38 22" stroke="#8B1A1A" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="20" y="30" width="8" height="10" rx="1" fill="#8B1A1A" opacity=".3"/>
+            <path d="M24 6V14M20 10H28" stroke="#8B1A1A" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="13" y="25" width="5" height="5" rx="1" fill="#8B1A1A" opacity=".4"/>
+            <rect x="30" y="25" width="5" height="5" rx="1" fill="#8B1A1A" opacity=".4"/>
+          </svg>
+        </div>
+        <h3>Rich Heritage</h3>
+        <p>UNESCO churches and Spanish colonial landmarks.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="feature-icon-wrap">
+          <!-- Food/Bowl icon -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="44">
+            <path d="M10 24 C10 34 14 38 24 38 C34 38 38 34 38 24" stroke="#C8860A" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="10" y1="24" x2="38" y2="24" stroke="#C8860A" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M19 18 C19 14 21 12 21 10" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/>
+            <path d="M24 18 C24 14 26 12 26 10" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/>
+            <path d="M29 18 C29 14 31 12 31 10" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/>
+            <line x1="16" y1="40" x2="32" y2="40" stroke="#C8860A" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Delicious Food</h3>
+        <p>Home of La Paz Batchoy and Pancit Molo.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="feature-icon-wrap">
+          <!-- Festival/Drum icon -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="44">
+            <ellipse cx="24" cy="18" rx="13" ry="6" fill="#8B1A1A" opacity=".2" stroke="#8B1A1A" stroke-width="2"/>
+            <rect x="11" y="18" width="26" height="14" fill="#8B1A1A" opacity=".1" stroke="#8B1A1A" stroke-width="2"/>
+            <ellipse cx="24" cy="32" rx="13" ry="6" fill="#8B1A1A" opacity=".2" stroke="#8B1A1A" stroke-width="2"/>
+            <line x1="32" y1="10" x2="38" y2="6" stroke="#C8860A" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="16" y1="10" x2="10" y2="6" stroke="#C8860A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="38" cy="5" r="2.5" fill="#C8860A"/>
+            <circle cx="10" cy="5" r="2.5" fill="#C8860A"/>
+          </svg>
+        </div>
+        <h3>Vibrant Festivals</h3>
+        <p>Dinagyang and Paraw Regatta are world-famous.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="feature-icon-wrap">
+          <!-- Handshake/Hospitality icon -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="44" height="44">
+            <path d="M6 28l8-8 6 2 4-4 6 2 8-8" stroke="#8B1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 28c2 4 6 8 10 8l6-4 6 4c4 0 8-4 10-8" stroke="#8B1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="16" r="5" fill="#D4A017" opacity=".3" stroke="#D4A017" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>Warm Hospitality</h3>
+        <p>Ilonggos are known for their friendly welcome.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div><div class="stat-num">42+</div><div class="stat-label">Municipalities</div></div>
+    <div><div class="stat-num">8+</div><div class="stat-label">Tourist Destinations</div></div>
+    <div><div class="stat-num">2</div><div class="stat-label">UNESCO Heritage Sites</div></div>
+    <div><div class="stat-num">100+</div><div class="stat-label">Islands</div></div>
+  </div>
+</div>
+
+<!-- TOP DESTINATIONS PREVIEW -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Top Destinations</h2>
+    <p class="section-subtitle">A glimpse of what awaits you in Iloilo Province.</p>
+    <div class="divider"></div>
+    <div class="preview-grid" id="previewGrid"></div>
+    <div class="text-center mt-3">
+      <a href="destinations.html" class="btn btn-primary">View All Destinations</a>
+    </div>
+  </div>
+</section>
+
+<!-- FESTIVALS TEASER -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;">
+      <div>
+        <h2 class="section-title">Festivals &amp; Culture</h2>
+        <div class="divider"></div>
+        <p style="color:var(--text-muted);margin-bottom:1.5rem;">Iloilo celebrates its culture with spectacular festivals. The <strong>Dinagyang Festival</strong> draws thousands of tourists every January, while the ancient <strong>Paraw Regatta</strong> showcases traditional sailboats on the sea.</p>
+        <a href="festivals.html" class="btn btn-primary">Explore Festivals</a>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div style="border-radius:var(--radius);overflow:hidden;height:180px;background:linear-gradient(135deg,#8B1A1A,#C8860A);">
+          <img src="images/image6.jpg" alt="Dinagyang Festival" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.85;"/>
+        </div>
+        <div style="border-radius:var(--radius);overflow:hidden;height:180px;background:linear-gradient(135deg,#1A3A8B,#0A6BC8);">
+          <img src="images/image7.jpg" alt="Paraw Regatta" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.85;"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));padding:3.5rem 2rem;text-align:center;">
+  <h2 style="font-family:'Playfair Display',serif;color:#fff;font-size:2rem;margin-bottom:.8rem;">Ready to Explore Iloilo?</h2>
+  <p style="color:rgba(255,255,255,.75);margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto;">Send us an inquiry and we'll help you plan the perfect Iloilo adventure.</p>
+  <a href="inquiry.html" class="btn btn-accent">Send an Inquiry</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-wrap"><img src="images/coat_of_arms.png" alt="Iloilo Tourism Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+      <div class="footer-brand">Iloilo Tourism</div>
+      <p style="font-size:.88rem;color:rgba(255,255,255,.6);max-width:280px;line-height:1.7;">Discover the Heart of the Philippines. Beautiful islands, heritage sites, delicious food, and warm Ilonggo hospitality.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Iloilo</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="festivals.html">Festivals</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Visit</div>
+      <ul class="footer-links">
+        <li><a href="inquiry.html">Inquiry Form</a></li>
+        <li><a href="food.html">Food & Delicacies</a></li>
+        <li><a href="travel-tips.html">Travel Tips</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2024 Iloilo Province Tourism Office. All rights reserved.</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Preview cards from first 4 destinations
+  var grid = document.getElementById('previewGrid');
+  destinations.slice(0, 4).forEach(function(dest) {
+    var div = document.createElement('div');
+    div.className = 'preview-card';
+    var img = makeImg(dest.image, dest.name, '', 'width:100%;height:100%;object-fit:cover;display:block;');
+    div.appendChild(img);
+    var overlay = document.createElement('div');
+    overlay.className = 'preview-overlay';
+    overlay.innerHTML = '<h3>' + dest.name + '</h3><p>' + dest.city + ' &middot; ' + dest.category + '</p>';
+    div.appendChild(overlay);
+    div.onclick = function() { window.location.href = 'destinations.html'; };
+    grid.appendChild(div);
+  });
+</script>
+</body>
+</html>

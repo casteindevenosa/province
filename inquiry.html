@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travel Inquiry – Iloilo Tourism</title>
+  <link rel="stylesheet" href="style/style.css"/>
+  <style>
+    .inquiry-wrapper {
+      display:grid; grid-template-columns:1fr 1.6fr; gap:3rem; align-items:start;
+    }
+    @media(max-width:768px){.inquiry-wrapper{grid-template-columns:1fr;}}
+
+    .inquiry-sidebar {
+      background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+      border-radius:var(--radius); padding:2rem; color:var(--white); position:sticky; top:84px;
+    }
+    .sidebar-title { font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1.2rem; color:var(--accent-light); }
+
+    .sidebar-item { display:flex; gap:.8rem; margin-bottom:1.2rem; align-items:flex-start; }
+    .sidebar-icon-wrap { width:38px; height:38px; flex-shrink:0; border-radius:50%; background:rgba(255,255,255,.15); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .sidebar-icon-wrap img { width:22px; height:22px; object-fit:contain; filter:brightness(0) invert(1); }
+    .sidebar-item h4 { font-size:.9rem; font-weight:700; margin-bottom:.2rem; }
+    .sidebar-item p { font-size:.82rem; opacity:.78; line-height:1.6; }
+
+    .form-card { background:var(--white); border-radius:var(--radius); padding:2.5rem; box-shadow:var(--shadow); }
+    .form-card-title { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--primary); margin-bottom:.4rem; }
+    .required-note { font-size:.82rem; color:var(--text-muted); margin-bottom:1.5rem; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-wrap"><img src="images/coat_of_arms.png" alt="Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+    <span class="nav-brand-text">Iloilo</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="festivals.html">Festivals</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="food.html">Food</a></li>
+    <li><a href="travel-tips.html">Travel Tips</a></li>
+    <li><a href="inquiry.html">Inquiry</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-header">
+  <h1>Travel Inquiry</h1>
+  <p>Plan your Iloilo adventure — send us your inquiry and we'll get back to you.</p>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="inquiry-wrapper">
+
+      <!-- SIDEBAR -->
+      <div class="inquiry-sidebar">
+        <div class="sidebar-title">Why Visit Iloilo?</div>
+
+        <div class="sidebar-item">
+          <div class="sidebar-icon-wrap"><img src="images/icons/island.png" alt="Islands"/></div>
+          <div><h4>Pristine Islands</h4><p>Islas de Gigantes, Sicogon Island, and Concepcion Islands await you.</p></div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon-wrap"><img src="images/icons/heritage.png" alt="Heritage"/></div>
+          <div><h4>UNESCO Heritage</h4><p>Visit Miagao Church, a UNESCO World Heritage Site since 1993.</p></div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon-wrap"><img src="images/icons/festival.png" alt="Festival"/></div>
+          <div><h4>Dinagyang Festival</h4><p>Every January — one of the Philippines' grandest festivals.</p></div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon-wrap"><img src="images/icons/food.png" alt="Food"/></div>
+          <div><h4>Iconic Cuisine</h4><p>Try authentic La Paz Batchoy and Pancit Molo from their birthplace.</p></div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-icon-wrap"><img src="images/icons/calendar.png" alt="Response Time"/></div>
+          <div><h4>Our Response Time</h4><p>We reply to all inquiries within 1–2 business days.</p></div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,.2);margin:1.2rem 0;"/>
+
+        <div style="display:flex;gap:.7rem;align-items:center;margin-bottom:.5rem;">
+          <div style="width:20px;height:20px;flex-shrink:0;"><img src="images/icons/phone.png" alt="Phone" style="width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1);opacity:.7;"/></div>
+          <p style="font-size:.82rem;opacity:.7;">(033) 337-0001</p>
+        </div>
+        <div style="display:flex;gap:.7rem;align-items:center;">
+          <div style="width:20px;height:20px;flex-shrink:0;"><img src="images/icons/email.png" alt="Email" style="width:100%;height:100%;object-fit:contain;filter:brightness(0) invert(1);opacity:.7;"/></div>
+          <p style="font-size:.82rem;opacity:.7;">tourism@iloilo.gov.ph</p>
+        </div>
+      </div>
+
+      <!-- FORM CARD -->
+      <div class="form-card">
+        <div class="form-card-title">Send an Inquiry</div>
+        <p class="required-note">Fields marked with <span style="color:var(--primary);">*</span> are required.</p>
+
+        <div class="alert alert-success" id="successAlert">
+          Your inquiry has been submitted successfully. We will get back to you within 1–2 business days.
+        </div>
+        <div class="alert alert-error" id="errorAlert">
+          Please fix the errors below before submitting.
+        </div>
+
+        <form id="inquiryForm" novalidate>
+
+          <!-- FULL NAME -->
+          <div class="form-group">
+            <label for="fullName">Full Name <span>*</span></label>
+            <input type="text" id="fullName" class="form-control" placeholder="e.g. Juan dela Cruz"/>
+            <div class="form-error" id="fullNameError">Full name is required (at least 2 characters).</div>
+          </div>
+
+          <!-- EMAIL & CONTACT -->
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="email">Email Address <span>*</span></label>
+              <input type="email" id="email" class="form-control" placeholder="you@email.com"/>
+              <div class="form-error" id="emailError">Please enter a valid email address.</div>
+            </div>
+            <div class="form-group">
+              <label for="contact">Contact Number <span>*</span></label>
+              <input type="text" id="contact" class="form-control" placeholder="e.g. 09171234567"/>
+              <div class="form-error" id="contactError">Contact number must contain numbers only (7–15 digits).</div>
+            </div>
+          </div>
+
+          <!-- DESTINATION & DATE -->
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="destination">Select Destination <span>*</span></label>
+              <select id="destination" class="form-control">
+                <option value="">-- Choose a destination --</option>
+              </select>
+              <div class="form-error" id="destinationError">Please select a destination.</div>
+            </div>
+            <div class="form-group">
+              <label for="travelDate">Travel Date <span>*</span></label>
+              <input type="date" id="travelDate" class="form-control"/>
+              <div class="form-error" id="travelDateError">Please select a travel date.</div>
+            </div>
+          </div>
+
+          <!-- VISITORS -->
+          <div class="form-group">
+            <label for="visitors">Number of Visitors <span>*</span></label>
+            <input type="number" id="visitors" class="form-control" placeholder="e.g. 4" min="1"/>
+            <div class="form-error" id="visitorsError">Number of visitors must be at least 1.</div>
+          </div>
+
+          <!-- MESSAGE -->
+          <div class="form-group">
+            <label for="message">Message / Special Requests <span>*</span></label>
+            <textarea id="message" class="form-control" rows="4" placeholder="Tell us about your trip plans, questions, or special requests..."></textarea>
+            <div class="form-error" id="messageError">Please enter your message (at least 10 characters).</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:.85rem;">
+            Submit Inquiry
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATION IMAGES PREVIEW -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Popular Destinations to Inquire About</h2>
+    <div class="divider"></div>
+    <div class="grid-3" id="destPreview"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-wrap"><img src="images/coat_of_arms.png" alt="Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+      <div class="footer-brand">Iloilo Tourism</div>
+      <p style="font-size:.88rem;color:rgba(255,255,255,.6);max-width:280px;line-height:1.7;">Discover the Heart of the Philippines.</p>
+    </div>
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Iloilo</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="festivals.html">Festivals</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+    <div><div class="footer-heading">Plan Your Trip</div><ul class="footer-links"><li><a href="food.html">Food &amp; Delicacies</a></li><li><a href="travel-tips.html">Travel Tips</a></li><li><a href="inquiry.html">Inquiry Form</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">&copy; 2024 Iloilo Province Tourism Office. All rights reserved.</div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Populate destination select
+  var select = document.getElementById('destination');
+  destinations.forEach(function(d) {
+    var opt = document.createElement('option');
+    opt.value = d.name;
+    opt.textContent = d.name + ' (' + d.city + ')';
+    select.appendChild(opt);
+  });
+
+  // Destination preview cards
+  var previewGrid = document.getElementById('destPreview');
+  destinations.slice(0, 3).forEach(function(dest) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    var imgWrap = document.createElement('div');
+    imgWrap.className = 'card-img-wrap';
+    imgWrap.appendChild(makeImg(dest.image, dest.name));
+    card.appendChild(imgWrap);
+    var body = document.createElement('div');
+    body.className = 'card-body';
+    body.innerHTML =
+      '<span class="badge">' + dest.category + '</span>' +
+      '<div class="card-title">' + dest.name + '</div>' +
+      '<div class="card-meta">' + dest.city + ', Iloilo</div>' +
+      '<p class="card-text">' + dest.description.substring(0, 80) + '...</p>';
+    card.appendChild(body);
+    previewGrid.appendChild(card);
+  });
+
+  // Set min date to today
+  document.getElementById('travelDate').setAttribute('min', new Date().toISOString().split('T')[0]);
+
+  // Validation helpers
+  function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function isValidContact(v) { return /^[0-9+\-\s()]{7,15}$/.test(v); }
+
+  // Live clear errors
+  ['fullName','email','contact','destination','travelDate','visitors','message'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function() {
+      this.classList.remove('error');
+      var e = document.getElementById(id + 'Error');
+      if (e) e.classList.remove('visible');
+    });
+  });
+
+  // Form submit
+  document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var fullName   = document.getElementById('fullName');
+    var email      = document.getElementById('email');
+    var contact    = document.getElementById('contact');
+    var dest       = document.getElementById('destination');
+    var travelDate = document.getElementById('travelDate');
+    var visitors   = document.getElementById('visitors');
+    var message    = document.getElementById('message');
+
+    var v1 = validateField(fullName,   document.getElementById('fullNameError'),    function(v){return v.length>=2;},          'Full name is required (at least 2 characters).');
+    var v2 = validateField(email,      document.getElementById('emailError'),       function(v){return isValidEmail(v);},      'Please enter a valid email address.');
+    var v3 = validateField(contact,    document.getElementById('contactError'),     function(v){return isValidContact(v);},    'Contact number must contain numbers only (7–15 digits).');
+    var v4 = validateField(dest,       document.getElementById('destinationError'), function(v){return v!=='';},               'Please select a destination.');
+    var v5 = validateField(travelDate, document.getElementById('travelDateError'),  function(v){return v!=='';},               'Please select a travel date.');
+    var v6 = validateField(visitors,   document.getElementById('visitorsError'),    function(v){return parseInt(v)>=1;},       'Number of visitors must be at least 1.');
+    var v7 = validateField(message,    document.getElementById('messageError'),     function(v){return v.length>=10;},         'Please enter your message (at least 10 characters).');
+
+    var err = document.getElementById('errorAlert');
+    var suc = document.getElementById('successAlert');
+
+    if (v1&&v2&&v3&&v4&&v5&&v6&&v7) {
+      err.classList.remove('visible');
+      suc.classList.add('visible');
+      this.reset();
+      suc.scrollIntoView({behavior:'smooth',block:'center'});
+    } else {
+      suc.classList.remove('visible');
+      err.classList.add('visible');
+      err.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  });
+</script>
+</body>
+</html>

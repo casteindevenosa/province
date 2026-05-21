@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Iloilo – Iloilo Tourism</title>
+  <link rel="stylesheet" href="style/style.css"/>
+  <style>
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; }
+    @media(max-width:768px){.about-grid{grid-template-columns:1fr;}}
+    .about-img-wrap { border-radius:var(--radius); overflow:hidden; height:360px; box-shadow:var(--shadow); background:linear-gradient(135deg,#c8a87a,#8B5A2B); }
+    .about-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    .info-list { list-style:none; }
+    .info-list li { display:flex; gap:.8rem; padding:.85rem 0; border-bottom:1px solid var(--bg-alt); font-size:.93rem; }
+    .info-list li:last-child { border-bottom:none; }
+    .info-list .lbl { font-weight:700; color:var(--primary); min-width:130px; }
+
+    .attraction-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .attraction-tag { background:var(--bg-alt); border:1px solid #D4C9B8; color:var(--primary); padding:.35rem .9rem; border-radius:20px; font-size:.82rem; font-weight:700; display:inline-flex; align-items:center; gap:.4rem; }
+    .attraction-tag img { width:16px; height:16px; object-fit:contain; }
+
+    .culture-card { background:var(--white); border-radius:var(--radius); padding:1.5rem; box-shadow:var(--shadow); }
+    .culture-card h3 { font-family:'Playfair Display',serif; color:var(--primary); font-size:1.1rem; margin-bottom:.5rem; }
+    .culture-card p { font-size:.9rem; color:var(--text-muted); line-height:1.7; }
+    .culture-img-wrap { width:52px; height:52px; border-radius:50%; overflow:hidden; margin-bottom:.8rem; background:var(--bg-alt); }
+    .culture-img-wrap img { width:100%; height:100%; object-fit:contain; padding:6px; }
+
+    .reason-item { display:flex; gap:1rem; margin-bottom:1.2rem; align-items:flex-start; }
+    .reason-num { background:var(--primary); color:var(--white); width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.88rem; flex-shrink:0; }
+    .reason-item h4 { font-size:1rem; color:var(--primary); margin-bottom:.2rem; }
+    .reason-item p { font-size:.88rem; color:var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-wrap"><img src="images/coat_of_arms.png" alt="Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+    <span class="nav-brand-text">Iloilo</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="festivals.html">Festivals</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="food.html">Food</a></li>
+    <li><a href="travel-tips.html">Travel Tips</a></li>
+    <li><a href="inquiry.html">Inquiry</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-header">
+  <h1>About Iloilo Province</h1>
+  <p>The Heart of the Philippines — History, Culture &amp; Natural Beauty</p>
+</div>
+
+<!-- OVERVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title">Iloilo Province</h2>
+        <div class="divider"></div>
+        <p style="color:var(--text-muted);margin-bottom:1.5rem;line-height:1.8;">Iloilo is one of the oldest and most historically significant provinces in the Philippines. Situated in the Western Visayas region on Panay Island, it earned the title <strong style="color:var(--primary);">"Queen City of the South."</strong></p>
+        <ul class="info-list">
+          <li><span class="lbl">Region:</span> Western Visayas (Region VI)</li>
+          <li><span class="lbl">Island:</span> Panay Island</li>
+          <li><span class="lbl">Capital:</span> Iloilo City</li>
+          <li><span class="lbl">Language:</span> Hiligaynon (Ilonggo)</li>
+          <li><span class="lbl">Municipalities:</span> 42 municipalities, 1 city</li>
+          <li><span class="lbl">Area:</span> Approximately 4,799 sq km</li>
+        </ul>
+      </div>
+      <div class="about-img-wrap">
+        <img src="images/image8.jpg" alt="Iloilo Province"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">History &amp; Background</h2>
+    <div class="divider"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+      <div>
+        <div style="border-radius:var(--radius);overflow:hidden;height:200px;margin-bottom:1.2rem;background:linear-gradient(135deg,#c8a87a,#8B5A2B);">
+          <img src="images/image9.jpg" alt="Iloilo History" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+        </div>
+        <p style="color:var(--text-muted);line-height:1.8;">Iloilo is one of the oldest provinces in the Philippines, with a history dating back long before Spanish colonization. The province was a thriving trade center even before the Spaniards arrived, with active commerce with Chinese and Malay traders.</p>
+      </div>
+      <div>
+        <div style="border-radius:var(--radius);overflow:hidden;height:200px;margin-bottom:1.2rem;background:linear-gradient(135deg,#c8a87a,#8B5A2B);">
+          <img src="images/image2.jpg" alt="Iloilo Colonial Era" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+        </div>
+        <p style="color:var(--text-muted);line-height:1.8;">In the 19th century, Iloilo became one of the most prosperous provinces in the country, with Iloilo City serving as a major port. The beautiful heritage buildings along Calle Real reflect this era of prosperity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTRACTIONS -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Known Attractions</h2>
+    <div class="divider"></div>
+    <div class="attraction-tags">
+      <!-- SVG icons inline so no image files needed -->
+      <span class="attraction-tag">
+        Islas de Gigantes
+      </span>
+      <span class="attraction-tag">
+        Miagao Church (UNESCO)
+      </span>
+      <span class="attraction-tag">
+        Garin Farm
+      </span>
+      <span class="attraction-tag">
+        Calle Real
+      </span>
+      <span class="attraction-tag">
+        Concepcion Islands
+      </span>
+      <span class="attraction-tag">
+        Sicogon Island
+      </span>
+      <span class="attraction-tag">
+        Molo Church
+      </span>
+      <span class="attraction-tag">
+        Bulabog Putian Natl Park
+      </span>
+      <span class="attraction-tag">
+        Nadsadjan Falls
+      </span>
+      <span class="attraction-tag">
+        La Paz Batchoy Trail
+      </span>
+      <span class="attraction-tag">
+        Jaro Cathedral
+      </span>
+      <span class="attraction-tag">
+        Iloilo River Esplanade
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Culture &amp; Traditions</h2>
+    <div class="divider"></div>
+    <div class="grid-3">
+      <div class="culture-card">
+        <h3>Ilonggo Language</h3>
+        <p>Hiligaynon, known for its musicality and gentleness, is considered one of the most beautiful languages in the Philippines.</p>
+      </div>
+      <div class="culture-card">
+        <h3>Culinary Heritage</h3>
+        <p>Iloilo's food scene is legendary — La Paz Batchoy, Pancit Molo, and fresh seafood define the unique Ilonggo palate.</p>
+      </div>
+      <div class="culture-card">
+        <h3>Festival Culture</h3>
+        <p>The Dinagyang Festival honors the Sto. Niño with elaborate costumes. The Paraw Regatta celebrates ancient sailing traditions.</p>
+      </div>
+      <div class="culture-card">
+        <h3>Religious Faith</h3>
+        <p>Historic churches like Miagao, Molo, and Jaro Cathedral are central to community life and Iloilo's deep Catholic identity.</p>
+      </div>
+      <div class="culture-card">
+        <h3>Arts &amp; Crafts</h3>
+        <p>The province is known for traditional piña cloth weaving from pineapple fiber — a symbol of Filipino craftsmanship.</p>
+      </div>
+      <div class="culture-card">
+        <h3>Warm Hospitality</h3>
+        <p>Ilonggos are famously warm and hospitable. Visitors are welcomed like family throughout the province.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY VISIT -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+      <div>
+        <h2 class="section-title">Why Visit Iloilo?</h2>
+        <div class="divider"></div>
+        <div class="reason-item"><div class="reason-num">1</div><div><h4>UNESCO World Heritage Sites</h4><p>Miagao Church offers a glimpse into centuries of Philippine history and architecture.</p></div></div>
+        <div class="reason-item"><div class="reason-num">2</div><div><h4>Pristine Island Destinations</h4><p>Islas de Gigantes, Sicogon, and Concepcion Islands offer world-class beaches and crystal-clear waters.</p></div></div>
+        <div class="reason-item"><div class="reason-num">3</div><div><h4>Award-Winning Festivals</h4><p>Dinagyang is one of the Philippines' grandest festivals, attracting international tourists every January.</p></div></div>
+        <div class="reason-item"><div class="reason-num">4</div><div><h4>Incredible Local Cuisine</h4><p>Indulge in La Paz Batchoy, fresh scallops from Carles, and Pancit Molo — dishes you won't find anywhere else.</p></div></div>
+        <div class="reason-item"><div class="reason-num">5</div><div><h4>Adventure &amp; Nature</h4><p>Hike Bulabog Putian, explore Nadsadjan Falls, or zipline at Garin Farm for an adventurous experience.</p></div></div>
+      </div>
+      <div style="background:linear-gradient(135deg,var(--primary),#A0522D);border-radius:var(--radius);padding:2.5rem;color:#fff;">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:1.5rem;">Quick Facts</h3>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="background:rgba(255,255,255,.12);border-radius:8px;padding:1rem;"><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:1px;opacity:.7;margin-bottom:.3rem;">Best Time to Visit</div><div style="font-weight:700;">November – May (Dry Season)</div></div>
+          <div style="background:rgba(255,255,255,.12);border-radius:8px;padding:1rem;"><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:1px;opacity:.7;margin-bottom:.3rem;">Currency</div><div style="font-weight:700;">Philippine Peso (₱)</div></div>
+          <div style="background:rgba(255,255,255,.12);border-radius:8px;padding:1rem;"><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:1px;opacity:.7;margin-bottom:.3rem;">How to Get There</div><div style="font-weight:700;">Iloilo International Airport or Seaport</div></div>
+          <div style="background:rgba(255,255,255,.12);border-radius:8px;padding:1rem;"><div style="font-size:.75rem;text-transform:uppercase;letter-spacing:1px;opacity:.7;margin-bottom:.3rem;">Getting Around</div><div style="font-weight:700;">Jeepney, tricycle, van hire, or rental car</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:var(--bg-alt);padding:3rem 2rem;text-align:center;">
+  <h2 style="font-family:'Playfair Display',serif;color:var(--primary);font-size:1.8rem;margin-bottom:1rem;">Start Your Iloilo Adventure</h2>
+  <p style="color:var(--text-muted);margin-bottom:1.5rem;">Explore destinations, plan your trip, and discover everything Iloilo has to offer.</p>
+  <a href="destinations.html" class="btn btn-primary" style="margin-right:.8rem;">Explore Destinations</a>
+  <a href="inquiry.html" class="btn btn-outline">Send Inquiry</a>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-wrap"><img src="images/coat_of_arms.png" alt="Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+      <div class="footer-brand">Iloilo Tourism</div>
+      <p style="font-size:.88rem;color:rgba(255,255,255,.6);max-width:280px;line-height:1.7;">Discover the Heart of the Philippines.</p>
+    </div>
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Iloilo</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="festivals.html">Festivals</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+    <div><div class="footer-heading">Plan Your Trip</div><ul class="footer-links"><li><a href="food.html">Food &amp; Delicacies</a></li><li><a href="travel-tips.html">Travel Tips</a></li><li><a href="inquiry.html">Inquiry Form</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">&copy; 2024 Iloilo Province Tourism Office. All rights reserved.</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

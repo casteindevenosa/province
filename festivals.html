@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Festivals &amp; Culture – Iloilo Tourism</title>
+  <link rel="stylesheet" href="style/style.css"/>
+  <style>
+    .festival-card { background:var(--white); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); display:grid; grid-template-columns:1fr 1.5fr; transition:var(--transition); }
+    .festival-card:hover { transform:translateY(-4px); box-shadow:0 10px 30px rgba(44,26,14,.18); }
+    @media(max-width:600px){.festival-card{grid-template-columns:1fr;}}
+    .festival-img-wrap { min-height:280px; overflow:hidden; background:linear-gradient(135deg,#c8a87a,#8B5A2B); }
+    .festival-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; min-height:280px; }
+    .festival-body { padding:2rem; }
+    .festival-month { display:inline-block; background:var(--accent); color:var(--text); font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; padding:.25rem .8rem; border-radius:20px; margin-bottom:.8rem; }
+    .festival-title { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--primary); margin-bottom:.3rem; }
+    .festival-location { font-size:.88rem; color:var(--text-muted); margin-bottom:1rem; }
+    .festival-desc { color:var(--text-muted); font-size:.93rem; line-height:1.8; margin-bottom:1.2rem; }
+    .festival-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .festival-tag { background:var(--bg-alt); border:1px solid #D4C9B8; color:var(--primary); font-size:.8rem; font-weight:700; padding:.3rem .8rem; border-radius:20px; }
+
+    .tradition-card { background:var(--white); border-radius:var(--radius); padding:1.5rem; box-shadow:var(--shadow); text-align:center; transition:var(--transition); }
+    .tradition-card:hover { transform:translateY(-4px); }
+    .tradition-img-wrap { width:60px; height:60px; border-radius:50%; overflow:hidden; margin:0 auto .8rem; background:var(--bg-alt); }
+    .tradition-img-wrap img { width:100%; height:100%; object-fit:contain; padding:8px; }
+    .tradition-card h3 { font-family:'Playfair Display',serif; color:var(--primary); font-size:1rem; margin-bottom:.4rem; }
+    .tradition-card p { font-size:.85rem; color:var(--text-muted); line-height:1.6; }
+
+    .food-item { background:var(--white); border-radius:var(--radius); padding:1.2rem; box-shadow:var(--shadow); display:flex; gap:1rem; align-items:center; }
+    .food-img-wrap { width:60px; height:60px; border-radius:12px; overflow:hidden; flex-shrink:0; background:linear-gradient(135deg,#c8a87a,#8B5A2B); }
+    .food-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+    .food-item h4 { font-family:'Playfair Display',serif; color:var(--primary); font-size:1rem; margin-bottom:.2rem; }
+    .food-item p { font-size:.82rem; color:var(--text-muted); line-height:1.6; }
+
+    .timeline { position:relative; padding-left:2.5rem; }
+    .timeline::before { content:''; position:absolute; left:10px; top:0; bottom:0; width:2px; background:linear-gradient(to bottom,var(--primary),var(--accent)); }
+    .timeline-item { position:relative; margin-bottom:2rem; }
+    .timeline-dot { position:absolute; left:-2.5rem; top:4px; width:20px; height:20px; background:var(--primary); border:3px solid var(--accent); border-radius:50%; }
+    .timeline-item h3 { font-family:'Playfair Display',serif; color:var(--primary); font-size:1.05rem; margin-bottom:.3rem; }
+    .timeline-item p { font-size:.88rem; color:var(--text-muted); line-height:1.7; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo-wrap"><img src="images/coat_of_arms.png" alt="Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+    <span class="nav-brand-text">Iloilo</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="destinations.html">Destinations</a></li>
+    <li><a href="festivals.html">Festivals</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="food.html">Food</a></li>
+    <li><a href="travel-tips.html">Travel Tips</a></li>
+    <li><a href="inquiry.html">Inquiry</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-header">
+  <h1>Festivals &amp; Culture</h1>
+  <p>Celebrate the spirit of Iloilo — colorful, vibrant, and deeply rooted in tradition.</p>
+</div>
+
+<!-- FESTIVALS -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Annual Festivals</h2>
+    <p class="section-subtitle">Iloilo comes alive every year with these spectacular celebrations.</p>
+    <div class="divider"></div>
+    <div style="display:flex;flex-direction:column;gap:2rem;">
+
+      <!-- DINAGYANG -->
+      <div class="festival-card">
+        <div class="festival-img-wrap">
+          <img src="images/image6.jpg" alt="Dinagyang Festival"/>
+        </div>
+        <div class="festival-body">
+          <span class="festival-month">January</span>
+          <div class="festival-title">Dinagyang Festival</div>
+          <div class="festival-location">Iloilo City, Iloilo Province</div>
+          <p class="festival-desc">The Dinagyang Festival is one of the grandest and most colorful festivals in the Philippines, held every fourth Sunday of January. It honors the <strong>Sto. Niño (the Holy Child Jesus)</strong> and commemorates the arrival of Malay settlers in Panay Island. Participants paint their bodies and wear elaborate costumes, performing synchronized tribal dances to the beat of drums.</p>
+          <div class="festival-tags">
+            <span class="festival-tag">Tribal Street Dancing</span>
+            <span class="festival-tag">Body Painting</span>
+            <span class="festival-tag">Competition</span>
+            <span class="festival-tag">Religious Procession</span>
+            <span class="festival-tag">Fireworks</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARAW REGATTA -->
+      <div class="festival-card">
+        <div class="festival-img-wrap">
+          <img src="images/image7.jpg" alt="Paraw Regatta Festival"/>
+        </div>
+        <div class="festival-body">
+          <span class="festival-month">February</span>
+          <div class="festival-title">Paraw Regatta Festival</div>
+          <div class="festival-location">Iloilo City &amp; Guimaras Strait</div>
+          <p class="festival-desc">The Paraw Regatta is considered the <strong>oldest traditional sailboat race in Asia</strong>, held every February. It features the iconic <em>paraw</em> — a traditional double-outrigger sailboat that has been used by Ilonggos for centuries. Colorful sails dot the Guimaras Strait as teams race their decorated paraw boats across the sea.</p>
+          <div class="festival-tags">
+            <span class="festival-tag">Sailboat Race</span>
+            <span class="festival-tag">Guimaras Strait</span>
+            <span class="festival-tag">Decorated Sails</span>
+            <span class="festival-tag">Oldest in Asia</span>
+            <span class="festival-tag">Cultural Shows</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KARA-AN -->
+      <div class="festival-card">
+        <div class="festival-img-wrap">
+          <img src="images/image14.jpg" alt="Kara-an Festival"/>
+        </div>
+        <div class="festival-body">
+          <span class="festival-month">Various Months</span>
+          <div class="festival-title">Kara-an Festival</div>
+          <div class="festival-location">Various Municipalities, Iloilo Province</div>
+          <p class="festival-desc">The Kara-an Festival is a harvest thanksgiving celebration observed across Iloilo Province. "Kara-an" means <strong>abundance and plenty</strong> in Ilonggo, reflecting gratitude for bountiful harvests. Local communities display their agricultural products, seafood, and native delicacies in colorful street parades.</p>
+          <div class="festival-tags">
+            <span class="festival-tag">Harvest Thanksgiving</span>
+            <span class="festival-tag">Food Fairs</span>
+            <span class="festival-tag">Folk Music</span>
+            <span class="festival-tag">Street Parades</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CULTURAL TRADITIONS -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Ilonggo Cultural Traditions</h2>
+    <p class="section-subtitle">Discover the living traditions that define the Ilonggo identity.</p>
+    <div class="divider"></div>
+    <div class="grid-3">
+      <div class="tradition-card">
+        <h3>Handaan</h3>
+        <p>A grand feast prepared during fiestas and special occasions. Ilonggos are known for their extravagant hospitality — guests are never allowed to leave hungry.</p>
+      </div>
+      <div class="tradition-card">
+        <h3>Harana</h3>
+        <p>The traditional Filipino serenade, where men sing love songs outside a woman's window. This romantic tradition is still practiced in rural Iloilo communities.</p>
+      </div>
+      <div class="tradition-card">
+        <h3>Piña Weaving</h3>
+        <p>The art of weaving delicate cloth from pineapple fiber, used in formal barong tagalog garments — a symbol of Filipino craftsmanship.</p>
+      </div>
+      <div class="tradition-card">
+        <h3>Paraw Making</h3>
+        <p>The traditional craft of building double-outrigger sailboats. Skilled boat builders in coastal communities still practice this centuries-old tradition.</p>
+      </div>
+      <div class="tradition-card">
+        <h3>Fiesta Culture</h3>
+        <p>Every town celebrates its patron saint's feast day with Masses, processions, street fairs, and feasts. The whole community comes together in joyful celebration.</p>
+      </div>
+      <div class="tradition-card">
+        <h3>Binalaybay</h3>
+        <p>A traditional form of Ilonggo poetry and chanting used in rituals and celebrations — a living art form passed down through generations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE + FOOD -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+      <div>
+        <h2 class="section-title">Festival Calendar</h2>
+        <div class="divider"></div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-dot"></div><h3>January – Dinagyang Festival</h3><p>Held every 4th Sunday; tribal dance competitions honoring the Sto. Niño in Iloilo City.</p></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><h3>February – Paraw Regatta</h3><p>Traditional sailboat race across the Guimaras Strait — oldest of its kind in Asia.</p></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><h3>March–May – Kara-an Festivals</h3><p>Harvest thanksgiving celebrations with parades, food fairs, and cultural performances.</p></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><h3>June – Fiesta Season Begins</h3><p>Patron saint feast days begin across municipalities — faith, community, and feasting.</p></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><h3>December – Christmas Celebrations</h3><p>Caroling, lantern festivals, Simbang Gabi, and grand Media Noche feasts.</p></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title">Ilonggo Cuisine Culture</h2>
+        <div class="divider"></div>
+        <p style="color:var(--text-muted);margin-bottom:1.5rem;line-height:1.8;">Food is central to every celebration, family gathering, and act of hospitality in Iloilo.</p>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div class="food-item">
+            <div class="food-img-wrap"><img src="images/image13.jpg" alt="La Paz Batchoy"/></div>
+            <div><h4>La Paz Batchoy</h4><p>Rich noodle soup with pork organs and chicharrón. Born in the La Paz district of Iloilo City.</p></div>
+          </div>
+          <div class="food-item">
+            <div class="food-img-wrap"><img src="images/image15.avif" alt="Pancit Molo"/></div>
+            <div><h4>Pancit Molo</h4><p>A savory dumpling soup originating from the Molo district — a uniquely Ilonggo comfort food.</p></div>
+          </div>
+          <div class="food-item">
+            <div class="food-img-wrap"><img src="images/image16.jpg" alt="Gigantes Scallops"/></div>
+            <div><h4>Gigantes Scallops</h4><p>Fresh, giant scallops from Islas de Gigantes — a must-try delicacy of the province.</p></div>
+          </div>
+          <div class="food-item">
+            <div class="food-img-wrap"><img src="images/image17.jpg" alt="Biscocho"/></div>
+            <div><h4>Biscocho &amp; Barquillos</h4><p>Classic Ilonggo pasalubong — toasted bread and rolled wafer cookies, perfect souvenirs.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-wrap"><img src="images/coat_of_arms.png" alt="Logo" onerror="this.parentNode.style.background='var(--accent)'"/></div>
+      <div class="footer-brand">Iloilo Tourism</div>
+      <p style="font-size:.88rem;color:rgba(255,255,255,.6);max-width:280px;line-height:1.7;">Discover the Heart of the Philippines.</p>
+    </div>
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Iloilo</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="festivals.html">Festivals</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+    <div><div class="footer-heading">Plan Your Trip</div><ul class="footer-links"><li><a href="food.html">Food &amp; Delicacies</a></li><li><a href="travel-tips.html">Travel Tips</a></li><li><a href="inquiry.html">Inquiry Form</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">&copy; 2024 Iloilo Province Tourism Office. All rights reserved.</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
